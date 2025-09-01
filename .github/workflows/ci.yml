@@ -1,10 +1,6 @@
 name: CI
 
-on:
-  push:
-    branches:
-      - master
-  pull_request:
+on: push
 
 concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
@@ -12,7 +8,7 @@ concurrency:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    runs-on: puzl-ubuntu-latest
     continue-on-error: ${{ matrix.experimental }}
     strategy:
       fail-fast: false
@@ -42,6 +38,8 @@ jobs:
           version: ${{ matrix.emacs-version }}
 
       - name: test-mcp
-        run: emacs -Q --batch --eval "(setq byte-compile-error-on-warn t)" -f batch-byte-compile mcp.el
+        run: emacs -Q --batch --eval "(setq byte-compile-error-on-warn t)" -f 
+          batch-byte-compile mcp.el
       - name: test-mcp-hub
-        run: emacs -Q --batch --eval "(progn (setq byte-compile-error-on-warn t) (add-to-list 'load-path \"./\"))" -f batch-byte-compile mcp-hub.el
+        run: emacs -Q --batch --eval "(progn (setq byte-compile-error-on-warn t)
+          (add-to-list 'load-path \"./\"))" -f batch-byte-compile mcp-hub.el
